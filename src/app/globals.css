@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes scrollX {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 1rem)); }
+}
+.animate-scrolling-skills {
+  animation: scrollX 35s linear infinite;
+  display: flex;
+  width: max-content;
+}
+.animate-scrolling-skills:hover {
+  animation-play-state: paused;
+}
+
+.holographic-card {
+  position: relative;
+  overflow: hidden;
+}
+.holographic-card::after {
+  content: '';
+  position: absolute;
+  top: -150%;
+  left: -150%;
+  width: 300%;
+  height: 300%;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    transparent 35%,
+    rgba(255, 255, 255, 0.05) 48%,
+    rgba(0, 255, 198, 0.4) 50%,
+    rgba(255, 255, 255, 0.8) 52%,
+    rgba(0, 255, 198, 0.4) 54%,
+    rgba(255, 255, 255, 0.05) 56%,
+    transparent 65%,
+    transparent 100%
+  );
+  transform: translateY(30%) translateX(30%) rotate(45deg);
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+.holographic-card:hover::after {
+  opacity: 1;
+  transform: translateY(-80%) translateX(-80%) rotate(45deg);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #050505;
+  --foreground: #ffffff;
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  overscroll-behavior: none;
 }
