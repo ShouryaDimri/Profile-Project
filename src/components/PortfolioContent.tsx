@@ -504,6 +504,266 @@ const GithubCalendar = () => {
   );
 };
 
+const BlogSection = () => {
+  const [posts, setPosts] = useState<{ id: string; title: string; content: string; date: string; tags?: string[] }[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const blogScrollRef = useRef<HTMLDivElement>(null);
+
+  // Modal and submission state
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [newTitle, setNewTitle] = useState('');
+  const [newContent, setNewContent] = useState('');
+  const [newTags, setNewTags] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const fetchPosts = async () => {
+    try {
+      const res = await fetch('/api/blog', { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        // Sort newest first based on the ISO date string
+        setPosts(data.sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime()));
+      } else {
+        setPosts([]);
+      }
+    } catch (err) {
+      console.error(err);
+      setPosts([]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchPosts();
+  }, []);
+
+  const handleAddPost = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newTitle.trim() || !newContent.trim()) return;
+
+    setIsSubmitting(true);
+    try {
+      const tagsArray = newTags.split(',').map(tag => tag.trim()).filter(Boolean);
+      
+      const res = await fetch('/api/blog', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: newTitle,
+          content: newContent,
+          tags: tagsArray
+        })
+      });
+
+      if (res.ok) {
+        setNewTitle('');
+        setNewContent('');
+        setNewTags('');
+        setIsModalOpen(false);
+        await fetchPosts(); // Refresh list after posting
+      } else {
+        console.error('Failed to add post');
+      }
+    } catch (error) {
+      console.error('Error adding post:', error);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const scrollLeft = () => {
+    blogScrollRef.current?.scrollBy({ left: -400, behavior: 'smooth' });
+  };
+
+  const scrollRight = () => {
+    blogScrollRef.current?.scrollBy({ left: 400, behavior: 'smooth' });
+  };
+
+  const formatDate = (isoString: string) => {
+    const d = new Date(isoString);
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  };
+
+  return (
+    <section className="w-full pointer-events-auto py-16 flex flex-col items-center px-6 md:px-0 relative">
+      <div className="flex justify-between items-end w-full max-w-7xl mb-10">
+        <div className="flex items-center gap-6">
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-3xl font-semibold text-white/90 tracking-wide leading-none"
+          >
+            Latest Updates
+          </motion.h2>
+
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="px-4 py-2 bg-[#00FFC6]/10 border border-[#00FFC6]/30 text-[#00FFC6] rounded-full text-sm font-medium hover:bg-[#00FFC6]/20 transition-all flex items-center gap-2 backdrop-blur-sm"
+          >
+            <span className="text-lg leading-none">+</span> New Post
+          </button>
+        </div>
+
+        <div className="flex gap-4">
+          <button onClick={scrollLeft} className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/50 hover:bg-white/10 hover:text-white transition-all backdrop-blur-md">
+            <span className="mb-0.5">&larr;</span>
+          </button>
+          <button onClick={scrollRight} className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/50 hover:bg-white/10 hover:text-white transition-all backdrop-blur-md">
+            <span className="mb-0.5">&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="w-full overflow-hidden">
+        {isLoading ? (
+          <div className="w-full max-w-7xl h-32 flex items-center justify-center">
+            <div className="w-6 h-6 border-2 border-[#00FFC6]/30 border-t-[#00FFC6] rounded-full animate-spin"></div>
+          </div>
+        ) : posts.length === 0 ? (
+          <div className="w-full max-w-7xl px-6 md:px-12">
+            <GlassCard className="p-8 border-white/20 bg-black/35">
+              <p className="text-[#00FFC6]/75 text-xs tracking-widest uppercase mb-3">Blog • Notes</p>
+              <h3 className="text-lg text-white/90 font-medium leading-snug">No posts available right now.</h3>
+              <p className="text-sm text-white/70 font-light leading-relaxed mt-3">Click 'New Post' to start writing.</p>
+            </GlassCard>
+          </div>
+        ) : (
+          <div
+            ref={blogScrollRef}
+            className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden w-full items-stretch px-6 md:px-12"
+          >
+            {posts.map((post, index) => (
+              <motion.div
+                key={post.id}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, margin: "-10px" }}
+                transition={{ duration: 0.4, delay: index * 0.08 }}
+                className="min-w-[85vw] md:min-w-[calc(50%-12px)] h-[300px] snap-center relative"
+              >
+                <GlassCard className="h-full p-8 border-white/20 bg-black/40 flex flex-col justify-between hover:bg-black/60 hover:border-white/30 transition-colors">
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-4 border-b border-white/5 pb-4">
+                      {/* Twitter/Blog style profile header info */}
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-400 to-[#00FFC6] flex items-center justify-center text-black font-bold font-mono text-base">
+                          S
+                        </div>
+                        <div className="flex flex-col">
+                          <span className="text-white/95 text-[15px] font-medium leading-none tracking-wide">Shourya Dimri</span>
+                          <span className="text-white/45 text-xs mt-1.5 leading-none">@ShouryaDimri</span>
+                        </div>
+                      </div>
+                      <span className="text-[11px] uppercase tracking-wider text-white/40 font-mono">{formatDate(post.date)}</span>
+                    </div>
+                    
+                    <h3 className="text-lg text-white/95 font-semibold leading-snug mb-2 line-clamp-1">{post.title}</h3>
+                    <p className="text-[15px] text-white/75 font-light leading-relaxed line-clamp-3">{post.content}</p>
+                  </div>
+
+                  {post.tags && post.tags.length > 0 && (
+                     <div className="flex items-center gap-2 mt-4 flex-wrap">
+                       {post.tags.map(tag => (
+                         <span key={tag} className="text-[11px] px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[#00FFC6]/90 tracking-wider hover:bg-white/10 transition-colors">
+                           #{tag}
+                         </span>
+                       ))}
+                     </div>
+                  )}
+                </GlassCard>
+              </motion.div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Add New Post Modal */}
+      <AnimatePresence>
+        {isModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 20 }}
+              className="w-full max-w-lg bg-zinc-900 border border-white/20 rounded-2xl p-6 shadow-2xl relative"
+            >
+              <button
+                onClick={() => setIsModalOpen(false)}
+                className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors"
+              >
+                ✕
+              </button>
+              
+              <h3 className="text-2xl text-white/90 font-medium mb-6">Create New Post</h3>
+              
+              <form onSubmit={handleAddPost} className="flex flex-col gap-4">
+                <div>
+                  <input
+                    type="text"
+                    placeholder="Post Title"
+                    value={newTitle}
+                    onChange={(e) => setNewTitle(e.target.value)}
+                    className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white/90 placeholder:text-white/30 focus:outline-none focus:border-[#00FFC6]/50 transition-colors"
+                  />
+                </div>
+                <div>
+                  <textarea
+                    placeholder="What's on your mind?..."
+                    value={newContent}
+                    onChange={(e) => setNewContent(e.target.value)}
+                    rows={5}
+                    className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white/90 placeholder:text-white/30 focus:outline-none focus:border-[#00FFC6]/50 transition-colors resize-none"
+                  />
+                </div>
+                <div>
+                  <input
+                    type="text"
+                    placeholder="Tags (comma separated, e.g. Design, Code)"
+                    value={newTags}
+                    onChange={(e) => setNewTags(e.target.value)}
+                    className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white/90 placeholder:text-white/30 focus:outline-none focus:border-[#00FFC6]/50 transition-colors"
+                  />
+                </div>
+                
+                <div className="flex justify-end gap-3 mt-4">
+                  <button
+                    type="button"
+                    onClick={() => setIsModalOpen(false)}
+                    className="px-6 py-2.5 rounded-full border border-white/10 text-white/70 hover:bg-white/5 hover:text-white transition-all text-sm font-medium"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting || !newTitle.trim() || !newContent.trim()}
+                    className="px-6 py-2.5 rounded-full bg-[#00FFC6] text-black hover:bg-[#00e6b2] transition-all text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <div className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin"></div>
+                        Posting...
+                      </>
+                    ) : (
+                      'Publish Post'
+                    )}
+                  </button>
+                </div>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+};
+
 // Premium Floating Scroll Progress Indicator
 const ScrollProgress = () => {
   const { scrollYProgress } = useScroll();
@@ -1099,20 +1359,23 @@ export default function PortfolioContent() {
         </div>
       </section>
 
+      {/* BLOG SECTION */}
+      <BlogSection />
+
       {/* SPACE */}
       <div className="h-[20vh] w-full" />
 
       {/* 9. CONTACT SECTION */}
-      <section id="contact" className="w-full max-w-7xl mx-auto flex justify-center pointer-events-auto py-32 px-6 pb-64 scroll-mt-24">
+      <section id="contact" className="w-full max-w-7xl mx-auto flex justify-center pointer-events-auto py-32 px-6 pb-24 scroll-mt-24">
         <GlassCard className="max-w-lg p-10 md:p-14 w-full text-center">
           <h2 className="text-3xl font-semibold text-white/90 tracking-wide mb-4">{PORTFOLIO_DATA.contact.title}</h2>
           <p className="text-white/50 font-light text-sm mb-8">
             {PORTFOLIO_DATA.contact.subtitle}
           </p>
           <div className="flex flex-col gap-4">
-            <input 
-              type="email" 
-              placeholder="Your Email" 
+            <input
+              type="email"
+              placeholder="Your Email"
               className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white/90 text-sm focus:outline-none focus:border-[#00FFC6]/50 transition-colors placeholder:text-white/30"
             />
             <button className="w-full px-8 py-3 bg-white text-black font-semibold tracking-wider text-sm rounded-xl hover:bg-[#00FFC6] transition-all shadow-md">
@@ -1125,8 +1388,17 @@ export default function PortfolioContent() {
         </GlassCard>
       </section>
 
-      {/* 10. PREMIUM FLOATING PROGRESS / BACK TO TOP */}
-      <ScrollProgress />
+      {/* 10. FOOTER */}
+      <footer className="w-full border-t border-white/5 bg-black/20 backdrop-blur-md py-8 pointer-events-auto flex flex-col items-center justify-center gap-2 mt-auto">
+        <p className="text-white/40 text-[10px] tracking-widest uppercase font-mono">
+          © {new Date().getFullYear()} Shourya Dimri. All Rights Reserved.
+        </p>
+        <p className="text-white/20 text-[10px] tracking-widest uppercase font-mono flex items-center gap-1">
+          Designed with <span className="text-[#00FFC6]">♥</span> using Next.js & Framer Motion
+        </p>
+      </footer>
+
+      {/* 11. PREMIUM FLOATING PROGRESS / BACK TO TOP */}
     </div>
     </>
   );
