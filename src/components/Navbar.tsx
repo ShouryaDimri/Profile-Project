@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,6 +16,7 @@ export default function Navbar() {
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
+    setActiveSection(id);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
@@ -50,12 +52,12 @@ export default function Navbar() {
         </a>
       </div>
 
-      <div className="hidden md:flex items-center gap-8 text-[11px] font-medium tracking-[0.2em] uppercase text-[#C0C0C0]">
-        <a href="#about" onClick={(e) => handleNavClick(e, 'about')} className="hover:text-white transition-colors duration-300">About</a>
-        <a href="#projects" onClick={(e) => handleNavClick(e, 'projects')} className="hover:text-[#00FFC6] transition-colors duration-300 drop-shadow-[0_0_8px_rgba(0,255,198,0.2)]">Projects</a>
-        <a href="#experience" onClick={(e) => handleNavClick(e, 'experience')} className="hover:text-white transition-colors duration-300">Experience</a>
-        <a href="#certifications" onClick={(e) => handleNavClick(e, 'certifications')} className="hover:text-white transition-colors duration-300">Certifications</a>
-        <a href="#contact" onClick={(e) => handleNavClick(e, 'contact')} className="hover:text-white transition-colors duration-300">Contact</a>
+      <div className="hidden md:flex items-center gap-8 text-[11px] font-medium tracking-[0.2em] uppercase text-white/70">
+        <a href="#about" onClick={(e) => handleNavClick(e, 'about')} className={`${activeSection === 'about' ? 'text-white' : 'text-white/70'} hover:text-[#00FFC6] transition-colors duration-300`}>About</a>
+        <a href="#projects" onClick={(e) => handleNavClick(e, 'projects')} className={`${activeSection === 'projects' ? 'text-white' : 'text-white/70'} hover:text-[#00FFC6] transition-colors duration-300`}>Projects</a>
+        <a href="#experience" onClick={(e) => handleNavClick(e, 'experience')} className={`${activeSection === 'experience' ? 'text-white' : 'text-white/70'} hover:text-[#00FFC6] transition-colors duration-300`}>Experience</a>
+        <a href="#certifications" onClick={(e) => handleNavClick(e, 'certifications')} className={`${activeSection === 'certifications' ? 'text-white' : 'text-white/70'} hover:text-[#00FFC6] transition-colors duration-300`}>Certifications</a>
+        <a href="#contact" onClick={(e) => handleNavClick(e, 'contact')} className={`${activeSection === 'contact' ? 'text-white' : 'text-white/70'} hover:text-[#00FFC6] transition-colors duration-300`}>Contact</a>
       </div>
 
       <div className="flex items-center gap-4">

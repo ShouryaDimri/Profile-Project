@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { SiJavascript, SiTypescript, SiReact, SiNextdotjs, SiTailwindcss, SiNodedotjs, SiPython, SiDocker, SiGraphql } from 'react-icons/si';
+import { SiJavascript, SiTypescript, SiReact, SiNextdotjs, SiTailwindcss, SiNodedotjs, SiPython, SiCplusplus, SiMongodb, SiPostgresql, SiPostman } from 'react-icons/si';
 import { FaAws, FaGithub, FaXTwitter, FaLinkedinIn, FaLink } from 'react-icons/fa6';
 
 // ==========================================
@@ -11,10 +11,13 @@ import { FaAws, FaGithub, FaXTwitter, FaLinkedinIn, FaLink } from 'react-icons/f
 export const PORTFOLIO_DATA = {
   hero: {
     name: "Shourya Dimri",
-    taglines: [
-      "Engineering seamless digital experiences.",
-      "Building systems that feel as good as they perform."
-    ],
+  taglines: [
+    "Engineering seamless digital experiences."
+  ],
+  prefix: "Building ",
+  roleStrings: [
+    "systems that feel as good as they perform."
+  ],
     resumeLink: "/resume.pdf", 
   },
   about: {
@@ -23,35 +26,69 @@ export const PORTFOLIO_DATA = {
     roleStrings: ["Full-Stack Developer", "New-Tech Learner", "AI Engineer"],
   },
   skills: [
-    { name: "JavaScript", icon: <SiJavascript size={40} className="mb-4" /> },
-    { name: "TypeScript", icon: <SiTypescript size={40} className="mb-4" /> },
-    { name: "React", icon: <SiReact size={40} className="mb-4" /> },
-    { name: "Next.js", icon: <SiNextdotjs size={40} className="mb-4" /> },
-    { name: "Tailwind CSS", icon: <SiTailwindcss size={40} className="mb-4" /> },
-    { name: "Node.js", icon: <SiNodedotjs size={40} className="mb-4" /> },
-    { name: "Python", icon: <SiPython size={40} className="mb-4" /> },
-    { name: "AWS", icon: <FaAws size={40} className="mb-4" /> },
-    { name: "Docker", icon: <SiDocker size={40} className="mb-4" /> },
-    { name: "GraphQL", icon: <SiGraphql size={40} className="mb-4" /> },
-  ],
+{ 
+    name: "JavaScript", 
+    icon: <SiJavascript size={40} className="mb-4 text-white/70 hover:text-yellow-400 hover:drop-shadow-[0_0_12px_rgba(250,204,21,0.6)] transition-all duration-300" /> 
+  },
+  { 
+    name: "TypeScript", 
+    icon: <SiTypescript size={40} className="mb-4 text-white/70 hover:text-blue-400 hover:drop-shadow-[0_0_12px_rgba(96,165,250,0.6)] transition-all duration-300" /> 
+  },
+  { 
+    name: "React", 
+    icon: <SiReact size={40} className="mb-4 text-white/70 hover:text-cyan-400 hover:drop-shadow-[0_0_12px_rgba(34,211,238,0.6)] transition-all duration-300" /> 
+  },
+  { 
+    name: "Next.js", 
+    icon: <SiNextdotjs size={40} className="mb-4 text-white/70 hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] transition-all duration-300" /> 
+  },
+  { 
+    name: "Tailwind CSS", 
+    icon: <SiTailwindcss size={40} className="mb-4 text-white/70 hover:text-cyan-400 hover:drop-shadow-[0_0_12px_rgba(34,211,238,0.6)] transition-all duration-300" /> 
+  },
+  { 
+    name: "Node.js", 
+    icon: <SiNodedotjs size={40} className="mb-4 text-white/70 hover:text-green-400 hover:drop-shadow-[0_0_12px_rgba(74,222,128,0.6)] transition-all duration-300" /> 
+  },
+  { 
+    name: "C++", 
+    icon: <SiCplusplus size={40} className="mb-4 text-white/70 hover:text-blue-400 hover:drop-shadow-[0_0_12px_rgba(96,165,250,0.6)] transition-all duration-300" /> 
+  },
+  { 
+    name: "MongoDB", 
+    icon: <SiMongodb size={40} className="mb-4 text-white/70 hover:text-green-400 hover:drop-shadow-[0_0_12px_rgba(74,222,128,0.6)] transition-all duration-300" /> 
+  },
+  { 
+    name: "PostgreSQL", 
+    icon: <SiPostgresql size={40} className="mb-4 text-white/70 hover:text-sky-400 hover:drop-shadow-[0_0_12px_rgba(56,189,248,0.6)] transition-all duration-300" /> 
+  },
+  { 
+    name: "Postman", 
+    icon: <SiPostman size={40} className="mb-4 text-white/70 hover:text-orange-400 hover:drop-shadow-[0_0_12px_rgba(251,146,60,0.6)] transition-all duration-300" /> 
+  },
+  { 
+    name: "Python", 
+    icon: <SiPython size={40} className="mb-4 text-white/70 hover:text-yellow-400 hover:drop-shadow-[0_0_12px_rgba(250,204,21,0.6)] transition-all duration-300" /> 
+  },
+],
   github: {
     username: "@ShouryaDimri",
-    totalContributions: "467"
+    totalContributions: "468"
   },
   ratedSkills: [
     { name: "JavaScript", rating: 9 },
-    { name: "ReactJS, NextJS & React Native", rating: 8.5 },
+    { name: "ReactJS, NextJS & React Native", rating: 9 },
     { name: "Wordpress, CSS & Bootstrap", rating: 8 },
     { name: "MongoDB, ExpressJS & NodeJS", rating: 8.5 },
     { name: "Web3 Development & Integration", rating: 4 },
     { name: "Prompt Engineering & AI Integration", rating: 8 },
-    { name: "Firebase, EmailJS, & MailJet", rating: 7.5 },
-    { name: "Git, SMTP, & Postman", rating: 8.5 },
+    { name: "Firebase, EmailJS, & MailJet", rating: 7 },
+    { name: "Git, SMTP, & Postman", rating: 8 },
   ],
   projects: {
     title: "Projects",
     items: [
-      { id: 1, title: "Next.js Web App", tags: "React • Tailwind • Node", previewText: "Full-stack authentication and dashboard metrics.", link: "#1", image: "/frames/ezgif-frame-710.jpg" },
+      { id: 1, title: "Next.js Web App", tags: "React • Tailwind • Node", previewText: "Full-stack authentication and dashboard metrics.", link: "https://spotty-kohl.vercel.app/", image: "/Content/SpottyPreview.png" },
       { id: 2, title: "Fintech Interface", tags: "TypeScript • Redux • AWS", previewText: "Real-time crypto and stock portfolio tracking.", link: "#2", image: "/frames/ezgif-frame-045.jpg" },
       { id: 3, title: "Awwwards Site", tags: "Framer Motion • WebGL", previewText: "Award-winning 3D cinematic scrollytelling.", link: "#3", image: "/frames/ezgif-frame-090.jpg" },
       { id: 4, title: "E-Commerce API", tags: "Next.js • Stripe • Postgres", previewText: "High-conversion headless checkout and cart.", link: "#4", image: "/frames/ezgif-frame-120.jpg" },
@@ -74,17 +111,17 @@ export const PORTFOLIO_DATA = {
   certifications: {
     title: "Certifications",
     items: [
-      { id: 1, title: "AWS Solutions Architect", date: "Issued 2025", previewText: "Advanced cloud infrastructure and scaling.", link: "#cert1" },
-      { id: 2, title: "Certified Kubernetes Admin", date: "Issued 2024", previewText: "Cluster orchestration and security.", link: "#cert2" },
-      { id: 3, title: "Meta Front-End Developer", date: "Issued 2023", previewText: "React state and architecture patterns.", link: "#cert3" },
+      { id: 1, title: "IBM Python For DS, AI & Dev", date: "Issued October 13, 2025", previewText: "Advanced cloud infrastructure and scaling.", link: "https://coursera.org/verify/DRZWAT3NEIVE", image: "/Content/IBM Python For DS, AI & Dev.jpg" },
+      { id: 2, title: "Certified Kubernetes Admin", date: "Issued 2024", previewText: "Cluster orchestration and security.", link: "#cert2", image: "/frames/ezgif-frame-210.jpg" },
+      { id: 3, title: "Meta Front-End Developer", date: "Issued 2023", previewText: "React state and architecture patterns.", link: "#cert3", image: "/frames/ezgif-frame-255.jpg" },
     ]
   },
   highlights: {
     title: "Key Highlights",
     items: [
-      { id: 1, title: "Top Rated Freelancer", date: "Upwork 2025", previewText: "Consistently delivered 5-star rated enterprise projects.", link: "#hl1" },
-      { id: 2, title: "Open Source Contributor", date: "React Repository", previewText: "Merged several performance optimizations to core React.", link: "#hl2" },
-      { id: 3, title: "Best Design Award", date: "Awwwards 2024", previewText: "Recognized for outstanding creative developer portfolio.", link: "#hl3" },
+      { id: 1, title: "Participated In SIH 2025", date: "September 2025", previewText: "Participated in India's biggest nationwide Hackathon.", link: "https://www.linkedin.com/posts/shourya-dimri-07bba6381_smartindiahackathon-innovation-teamaltmind-activity-7377416719528640512-MjpW?utm_source=share&utm_medium=member_desktop&rcm=ACoAAF5Tpt8BrL5JDrVBwI0YQKoiStkKx6ojNe0", image: "/Content/SIH Hackathon.jpg" },
+      { id: 2, title: "Open Source Contributor", date: "React Repository", previewText: "Merged several performance optimizations to core React.", link: "#hl2", image: "/frames/ezgif-frame-345.jpg" },
+      { id: 3, title: "Best Design Award", date: "Awwwards 2024", previewText: "Recognized for outstanding creative developer portfolio.", link: "#hl3", image: "/frames/ezgif-frame-390.jpg" },
     ]
   },
   contact: {
@@ -93,43 +130,68 @@ export const PORTFOLIO_DATA = {
     socials: [
       { name: "LinkedIn", link: "https://www.linkedin.com/in/shourya-dimri-07bba6381/" },
       { name: "GitHub", link: "https://github.com/ShouryaDimri" },
-      { name: "Twitter", link: "https://www.instagram.com/shourya.dimri/" }
+      { name: "Twitter", link: "https://x.com/dimri52016" },
+      { name: "Instagram", link: "https://www.instagram.com/shourya.dimri/" }
     ]
   }
 };
 
 const GlassCard = ({ children, className = '', delay = 0, style }: { children: React.ReactNode, className?: string, delay?: number, style?: React.CSSProperties }) => (
   <motion.div 
-    initial={{ opacity: 0, y: 50 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-50px" }}
-    transition={{ duration: 0.8, delay: delay, ease: [0.16, 1, 0.3, 1] }}
-    className={`bg-white/[0.03] backdrop-blur-md border border-white/[0.08] rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.3)] transition-all duration-500 hover:bg-white/[0.05] hover:border-white/[0.15] ${className}`}
-    style={style}
-  >
+  initial={{ opacity: 0, y: 50 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true, margin: "-50px" }}
+  transition={{ duration: 0.8, delay: delay, ease: [0.16, 1, 0.3, 1] }}
+  className={`
+    relative overflow-hidden
+    rounded-2xl
+    border border-white/15
+    bg-white/5 backdrop-blur-2xl
+    shadow-[0_20px_60px_rgba(0,0,0,0.6)]
+    transition-all duration-500
+
+    hover:bg-white/10
+    hover:border-[#00FFC6]/40
+    hover:shadow-[0_0_50px_rgba(0,255,198,0.3)]
+
+    ${className}
+  `}
+  style={style}
+>
     {children}
   </motion.div>
 );
 
+const getExternalLinkProps = (href: string) => {
+  if (href.startsWith('#')) {
+    return {};
+  }
+
+  return {
+    target: '_blank' as const,
+    rel: 'noopener noreferrer',
+  };
+};
+
 const SocialLinks = ({ className = "justify-center" }: { className?: string }) => (
   <div className={`flex items-center gap-4 mt-8 ${className}`}>
-    <a href={PORTFOLIO_DATA.contact.socials.find(s => s.name === 'GitHub')?.link || '#'} className="w-12 h-12 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-white/60 hover:bg-white/10 hover:text-white hover:scale-110 hover:border-white/20 transition-all shadow-[0_4px_15px_rgba(0,0,0,0.5)]">
+    <a href={PORTFOLIO_DATA.contact.socials.find(s => s.name === 'GitHub')?.link || '#'} {...getExternalLinkProps(PORTFOLIO_DATA.contact.socials.find(s => s.name === 'GitHub')?.link || '#')} className="w-12 h-12 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-white/60 hover:bg-white/10 hover:text-white hover:scale-110 hover:border-white/20 transition-all shadow-[0_4px_15px_rgba(0,0,0,0.5)]">
       <FaGithub size={20} />
     </a>
-    <a href={PORTFOLIO_DATA.contact.socials.find(s => s.name === 'Twitter')?.link || '#'} className="w-12 h-12 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-white/60 hover:bg-white/10 hover:text-white hover:scale-110 hover:border-white/20 transition-all shadow-[0_4px_15px_rgba(0,0,0,0.5)]">
+    <a href={PORTFOLIO_DATA.contact.socials.find(s => s.name === 'Twitter' || s.name === 'X')?.link || '#'} {...getExternalLinkProps(PORTFOLIO_DATA.contact.socials.find(s => s.name === 'Twitter' || s.name === 'X')?.link || '#')} className="w-12 h-12 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-white/60 hover:bg-white/10 hover:text-white hover:scale-110 hover:border-white/20 transition-all shadow-[0_4px_15px_rgba(0,0,0,0.5)]">
       <FaXTwitter size={20} />
     </a>
-    <a href="#" className="w-12 h-12 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-white/60 hover:bg-white/10 hover:text-white hover:scale-110 hover:border-white/20 transition-all shadow-[0_4px_15px_rgba(0,0,0,0.5)]">
+    <a href={PORTFOLIO_DATA.contact.socials.find(s => s.name === 'Instagram')?.link || '#'} {...getExternalLinkProps(PORTFOLIO_DATA.contact.socials.find(s => s.name === 'Instagram')?.link || '#')} className="w-12 h-12 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-white/60 hover:bg-white/10 hover:text-white hover:scale-110 hover:border-white/20 transition-all shadow-[0_4px_15px_rgba(0,0,0,0.5)]">
       <FaLink size={20} />
     </a>
-    <a href={PORTFOLIO_DATA.contact.socials.find(s => s.name === 'LinkedIn')?.link || '#'} className="w-12 h-12 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-white/60 hover:bg-white/10 hover:text-white hover:scale-110 hover:border-white/20 transition-all shadow-[0_4px_15px_rgba(0,0,0,0.5)]">
+    <a href={PORTFOLIO_DATA.contact.socials.find(s => s.name === 'LinkedIn')?.link || '#'} {...getExternalLinkProps(PORTFOLIO_DATA.contact.socials.find(s => s.name === 'LinkedIn')?.link || '#')} className="w-12 h-12 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-white/60 hover:bg-white/10 hover:text-white hover:scale-110 hover:border-white/20 transition-all shadow-[0_4px_15px_rgba(0,0,0,0.5)]">
       <FaLinkedinIn size={20} />
     </a>
   </div>
 );
 
 // Advanced Typewriter Hook Component
-const Typewriter = ({ strings }: { strings: string[] }) => {
+const Typewriter = ({ strings, className = 'text-[#00FFC6] border-[#00FFC6] drop-shadow-[0_0_12px_rgba(0,255,198,0.5)]' }: { strings: string[], className?: string }) => {
   const [text, setText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
@@ -155,7 +217,7 @@ const Typewriter = ({ strings }: { strings: string[] }) => {
   }, [text, isDeleting, loopNum, strings, typingSpeed]);
 
   return (
-    <span className="text-[#CA1A1A] font-semibold border-r-[3px] border-[#CA1A1A] pr-1" style={{ animation: "blink 1s step-end infinite" }}>
+    <span className={`font-semibold border-r-[3px] pr-1 ${className}`} style={{ animation: "blink 1s step-end infinite" }}>
       {text}
       <style>{`@keyframes blink { 50% { border-color: transparent } }`}</style>
     </span>
@@ -212,49 +274,111 @@ const GithubCalendar = () => {
   const [weeks, setWeeks] = useState<{level: number, date: string, count: number}[][]>([]);
   const [totalContributions, setTotalContributions] = useState(PORTFOLIO_DATA.github.totalContributions);
   const [loading, setLoading] = useState(true);
+  const calendarScrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (loading) return;
+
+    const scrollContainer = calendarScrollRef.current;
+    if (!scrollContainer) return;
+
+    const frame = requestAnimationFrame(() => {
+      scrollContainer.scrollLeft = scrollContainer.scrollWidth;
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [loading, weeks]);
 
   useEffect(() => {
     const fetchContributions = async () => {
       try {
         const username = PORTFOLIO_DATA.github.username.replace('@', '');
-        const res = await fetch(`https://github.com/users/${username}/contributions`);
+        const res = await fetch(`/api/github-contributions?username=${encodeURIComponent(username)}`);
+        if (!res.ok) {
+          throw new Error(`Failed to fetch contributions: ${res.status}`);
+        }
         const html = await res.text();
         
         // Parse the SVG/HTML response for contribution data
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, 'text/html');
         const cells = doc.querySelectorAll('td.ContributionCalendar-day');
+        const configuredTotal = Number(PORTFOLIO_DATA.github.totalContributions.replace(/,/g, '')) || 0;
+
+        const tooltipByCellId = new Map<string, string>();
+        doc.querySelectorAll('tool-tip[for]').forEach((tooltipElement) => {
+          const forId = tooltipElement.getAttribute('for');
+          if (!forId) return;
+          const text = tooltipElement.textContent?.replace(/\s+/g, ' ').trim() || '';
+          if (text) tooltipByCellId.set(forId, text);
+        });
+
+        const summaryText = doc
+          .querySelector('#js-contribution-activity-description')
+          ?.textContent?.replace(/\s+/g, ' ')
+          .trim() || '';
+        const summaryCountMatch = summaryText.match(/([\d,]+)\s+contributions?\s+in\s+the\s+last\s+year/i);
+        const summaryCount = summaryCountMatch
+          ? Number(summaryCountMatch[1].replace(/,/g, ''))
+          : 0;
+
+        const getCountFromCell = (cell: Element) => {
+          const dataCount = cell.getAttribute('data-count');
+          if (dataCount && !Number.isNaN(Number(dataCount))) {
+            return Number(dataCount);
+          }
+
+          const cellId = cell.getAttribute('id') || '';
+          const tooltipText = tooltipByCellId.get(cellId) || '';
+          const tooltipCountMatch = tooltipText.match(/(\d+)\s+contributions?/i);
+          if (tooltipCountMatch) {
+            return Number(tooltipCountMatch[1]);
+          }
+          if (/no contributions/i.test(tooltipText)) {
+            return 0;
+          }
+
+          const ariaLabel = cell.getAttribute('aria-label') || '';
+          const ariaCountMatch = ariaLabel.match(/(\d+)\s+contribution/i);
+          if (ariaCountMatch) {
+            return Number(ariaCountMatch[1]);
+          }
+
+          return 0;
+        };
         
-        const weekMap: Map<number, {level: number, date: string, count: number}[]> = new Map();
+        const weekMap: Map<string, {level: number, date: string, count: number}[]> = new Map();
         let total = 0;
         
         cells.forEach((cell) => {
           const date = cell.getAttribute('data-date') || '';
           const levelStr = cell.getAttribute('data-level') || '0';
           const level = parseInt(levelStr, 10);
-          
-          // Extract count from the tooltip span inside
-          const tooltip = cell.querySelector('span');
-          const tooltipText = tooltip?.textContent || '';
-          const countMatch = tooltipText.match(/(\d+)/);
-          const count = countMatch ? parseInt(countMatch[1], 10) : 0;
+
+          const count = getCountFromCell(cell);
           total += count;
-          
-          // Parse column index for week grouping
-          const colIndex = cell.closest('td')?.cellIndex ?? 0;
-          
-          if (!weekMap.has(colIndex)) weekMap.set(colIndex, []);
-          weekMap.get(colIndex)!.push({ level, date, count });
+
+          if (!date) return;
+
+          const day = new Date(`${date}T00:00:00`);
+          const weekStart = new Date(day);
+          weekStart.setDate(day.getDate() - day.getDay());
+          const weekKey = weekStart.toISOString().split('T')[0];
+
+          if (!weekMap.has(weekKey)) weekMap.set(weekKey, []);
+          weekMap.get(weekKey)!.push({ level, date, count });
         });
         
         // Convert map to sorted array of weeks
         const sortedWeeks = Array.from(weekMap.entries())
-          .sort(([a], [b]) => a - b)
+          .sort(([a], [b]) => a.localeCompare(b))
           .map(([, days]) => days);
         
         if (sortedWeeks.length > 0) {
           setWeeks(sortedWeeks);
-          setTotalContributions(total.toLocaleString());
+          const publicTotal = total > 0 ? total : summaryCount;
+          const finalTotal = Math.max(publicTotal, configuredTotal);
+          setTotalContributions(finalTotal.toLocaleString());
         } else {
           // Fallback: parse table rows instead
           const rows = doc.querySelectorAll('table.ContributionCalendar-grid td[data-date]');
@@ -321,7 +445,10 @@ const GithubCalendar = () => {
   };
 
   return (
-    <GlassCard className="p-8 md:p-12 w-full max-w-5xl mx-auto mt-16 font-sans">
+    <div
+      className="p-8 md:p-12 w-full max-w-5xl mx-auto mt-16 font-sans bg-[rgba(255,255,255,0)] rounded-[42px] border border-[rgba(255,255,255,0.28)] shadow-[0_0_37px_3px_rgba(153,41,234,0.45)]"
+      style={{ backdropFilter: 'blur(2px)', WebkitBackdropFilter: 'blur(2px)' }}
+    >
       <div className="flex justify-between items-end mb-6">
         <h3 className="text-xl md:text-2xl text-white/80 font-light">
           GitHub Contributions 
@@ -335,7 +462,7 @@ const GithubCalendar = () => {
           <div className="w-6 h-6 border-2 border-[#00FFC6]/30 border-t-[#00FFC6] rounded-full animate-spin"></div>
         </div>
       ) : (
-        <div className="w-full overflow-x-auto pb-4 hide-scrollbar">
+        <div ref={calendarScrollRef} className="w-full overflow-x-auto pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           <div className="flex gap-1 min-w-[max-content]">
             {weeks.map((week, wIdx) => (
               <div key={wIdx} className="flex flex-col gap-1">
@@ -343,7 +470,15 @@ const GithubCalendar = () => {
                   <div 
                     key={dIdx} 
                     className={`w-3 h-3 md:w-4 md:h-4 rounded-sm ${getColor(day.level)} transition-colors hover:ring-1 hover:ring-white cursor-pointer`}
-                    title={day.date ? `${day.count} contributions on ${day.date}` : undefined}
+                    title={
+                      day.date
+                        ? day.count > 0
+                          ? `${day.count} contributions on ${day.date}`
+                          : day.level > 0
+                            ? `Contributions on ${day.date}`
+                            : `No contributions on ${day.date}`
+                        : undefined
+                    }
                   />
                 ))}
               </div>
@@ -365,7 +500,7 @@ const GithubCalendar = () => {
           More
         </div>
       </div>
-    </GlassCard>
+    </div>
   );
 };
 
@@ -423,6 +558,9 @@ export default function PortfolioContent() {
   const heroY = useTransform(scrollYProgress, [0, 0.15], [0, -50]);
 
   const [activeTab, setActiveTab] = useState<'experience' | 'education'>('experience');
+  const [clickedProjectId, setClickedProjectId] = useState<number | null>(null);
+  const [clickedCertId, setClickedCertId] = useState<number | null>(null);
+  const [clickedHighlightId, setClickedHighlightId] = useState<number | null>(null);
 
   const projectsScrollRef = useRef<HTMLDivElement>(null);
   const certsScrollRef = useRef<HTMLDivElement>(null);
@@ -445,13 +583,14 @@ export default function PortfolioContent() {
       <motion.section 
         id="hero"
         style={{ opacity: heroOpacity, y: heroY }}
-        className="min-h-screen flex flex-col justify-center items-center text-center w-full max-w-7xl mx-auto px-6 pointer-events-auto mt-[-80px]"
+        className="min-h-screen flex flex-col justify-center items-center text-center w-full max-w-7xl mx-auto px-6 pointer-events-auto mt-[-80px] bg-[radial-gradient(circle_at_center,rgba(0,255,198,0.08),transparent_60%)]"
       >
         <motion.h1 
           initial={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="text-6xl md:text-8xl font-bold tracking-tight text-white/90 drop-shadow-2xl"
+          style={{ fontFamily: '"Clash Display", ui-sans-serif, system-ui, sans-serif' }}
+          className="font-clash-display text-6xl md:text-8xl font-bold tracking-tight text-white drop-shadow-[0_0_25px_rgba(255,255,255,0.12)]"
         >
           {PORTFOLIO_DATA.hero.name}
         </motion.h1>
@@ -461,8 +600,22 @@ export default function PortfolioContent() {
           transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
           className="mt-8 text-lg md:text-2xl text-white/60 tracking-[0.1em] font-light max-w-2xl leading-relaxed"
         >
-          {PORTFOLIO_DATA.hero.taglines[0]} <br className="hidden md:block"/>
-          {PORTFOLIO_DATA.hero.taglines[1]}
+          {PORTFOLIO_DATA.hero.taglines.map((line, index) => (
+            <React.Fragment key={index}>
+              {line}
+              {index < PORTFOLIO_DATA.hero.taglines.length - 1 ? <br className="hidden md:block" /> : null}
+            </React.Fragment>
+          ))}
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.55, ease: "easeOut" }}
+          className="mt-4 text-lg md:text-2xl text-white/80 font-light max-w-2xl leading-relaxed"
+        >
+          {PORTFOLIO_DATA.hero.prefix}
+          <Typewriter strings={PORTFOLIO_DATA.hero.roleStrings} />
         </motion.p>
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -470,12 +623,10 @@ export default function PortfolioContent() {
           transition={{ duration: 1, delay: 0.8, ease: "easeOut" }}
           className="mt-12 flex flex-col sm:flex-row gap-6 items-center"
         >
-          <a href="#projects" className="relative px-10 py-4 text-xs font-bold tracking-[0.2em] uppercase text-white rounded-xl overflow-hidden group shadow-[0_0_20px_rgba(0,255,198,0.2)] hover:shadow-[0_0_30px_rgba(0,180,255,0.5)] transition-all duration-500 bg-black/40 backdrop-blur-sm border border-transparent block">
-            <span className="absolute inset-0 rounded-xl p-[1px] bg-gradient-to-r from-[#00FFC6] to-[#0A84FF] opacity-70 group-hover:opacity-100 transition-opacity duration-500 -z-10 border-mask [mask-image:linear-gradient(black,black)] [mask-composite:exclude]"></span>
-            <span className="relative z-10 drop-shadow-md group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] transition-all">View Work</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#00FFC6]/10 to-[#0A84FF]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl -z-[5]"></div>
+          <a href="#projects" className="px-10 py-4 text-xs tracking-[0.2em] uppercase rounded-xl bg-gradient-to-r from-[#00FFC6] to-[#0A84FF] text-black font-medium shadow-[0_0_25px_rgba(0,255,198,0.35)] hover:shadow-[0_0_45px_rgba(0,255,198,0.6)] transition-all duration-300 block">
+            View Work
           </a>
-          <a href="#contact" className="px-10 py-4 text-xs font-bold tracking-[0.2em] uppercase border border-white/20 text-white/80 rounded-xl hover:bg-white/10 hover:border-white/40 hover:text-white transition-all duration-500 backdrop-blur-sm shadow-md block">
+          <a href="#contact" className="px-10 py-4 text-xs font-bold tracking-[0.2em] uppercase border border-white/20 text-white/80 rounded-xl hover:border-[#00FFC6]/50 hover:text-white hover:shadow-[0_0_25px_rgba(0,255,198,0.25)] transition-all duration-300 backdrop-blur-sm shadow-md block">
             Contact Me
           </a>
         </motion.div>
@@ -702,30 +853,44 @@ export default function PortfolioContent() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-10px" }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="relative min-w-[85vw] sm:min-w-[45vw] lg:min-w-[28vw] xl:min-w-[22.5rem] h-[22rem] flex flex-col snap-center group overflow-hidden"
+                className="relative min-w-[85vw] sm:min-w-[45vw] lg:min-w-[28vw] xl:min-w-[22.5rem] h-[22rem] flex flex-col snap-center group overflow-hidden cursor-pointer"
+                onClick={() => setClickedProjectId((prev) => prev === project.id ? null : project.id)}
               >
-                {/* Applied image dynamically via style prop with glasscard dimming layers */}
-                <GlassCard 
-                  className="absolute inset-0 flex flex-col justify-end p-8 overflow-hidden z-10 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-xl border-white/10 group-hover:border-[#00FFC6]/30 bg-cover bg-center"
-                  style={{ backgroundImage: `url(${project.image})` }}
+                <GlassCard
+                  className="absolute inset-0 z-10 overflow-hidden p-0 flex flex-col transition-all duration-500 bg-white/5"
                 >
-                  <div className="w-full h-full bg-[linear-gradient(180deg,transparent_0%,rgba(0,0,0,0.95)_100%)] absolute inset-0 z-[-1] opacity-90"></div>
-                  <div className="w-full h-full bg-black/40 absolute inset-0 z-[-1]"></div>
-                  
-                  <div className="relative z-10 transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-8">
-                    <h3 className="text-xl text-white/90 font-medium tracking-wide">{project.title}</h3>
-                    <p className="text-[#00FFC6]/60 text-xs tracking-widest uppercase mt-2">{project.tags}</p>
+                  <div
+                    className="relative w-full aspect-video bg-contain bg-center bg-no-repeat bg-transparent shrink-0"
+                    style={{ backgroundImage: `url(${encodeURI(project.image)})` }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+                  </div>
+
+                  <div className="px-6 py-5">
+                    <h3 className="text-xl text-white/90 font-medium tracking-wide">
+                      {project.title}
+                    </h3>
+                    <p className="text-[#00FFC6]/70 text-xs tracking-widest uppercase mt-2">
+                      {project.tags}
+                    </p>
                   </div>
                 </GlassCard>
 
-                <div className="absolute inset-0 bg-black/80 backdrop-blur-xl border border-white/20 rounded-2xl p-8 flex flex-col justify-between translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] z-20">
+                <div
+                  className={`absolute inset-0 bg-black/65 backdrop-blur-xl border border-white/20 rounded-2xl p-8 flex flex-col justify-between transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] z-20 ${clickedProjectId === project.id ? 'translate-y-0 opacity-100 pointer-events-auto' : 'translate-y-full opacity-0 pointer-events-none'}`}
+                >
                   <div>
                     <div className="w-full h-24 bg-white/5 rounded-lg border border-white/10 mb-4 flex items-center justify-center overflow-hidden">
                        <span className="text-white/20 text-xs tracking-widest uppercase bg-transparent">Snapshot Preview</span>
                     </div>
                     <p className="text-sm text-white/70 font-light leading-relaxed">{project.previewText}</p>
                   </div>
-                  <a href={project.link} className="flex items-center justify-between w-full mt-4 px-5 py-3 bg-white/10 hover:bg-[#00FFC6] hover:text-black group/btn border border-white/10 hover:border-transparent rounded-xl transition-all duration-300">
+                  <a
+                    href={project.link}
+                    {...getExternalLinkProps(project.link)}
+                    onClick={(event) => event.stopPropagation()}
+                    className="flex items-center justify-between w-full mt-4 px-5 py-3 bg-white/10 hover:bg-[#00FFC6] hover:text-black group/btn border border-white/10 hover:border-transparent rounded-xl transition-all duration-300"
+                  >
                     <span className="text-xs tracking-widest uppercase font-bold text-white group-hover/btn:text-black">View Project</span>
                     <span className="text-white group-hover/btn:text-black group-hover/btn:translate-x-1 transition-transform">&rarr;</span>
                   </a>
@@ -784,25 +949,42 @@ export default function PortfolioContent() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-10px" }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="relative min-w-[85vw] sm:min-w-[45vw] lg:min-w-[30vw] xl:min-w-[25rem] h-[18rem] flex flex-col snap-center group overflow-hidden"
+                className="relative min-w-[85vw] sm:min-w-[45vw] lg:min-w-[28vw] xl:min-w-[22.5rem] h-[22rem] flex flex-col snap-center group overflow-hidden cursor-pointer"
+                onClick={() => setClickedCertId((prev) => prev === cert.id ? null : cert.id)}
               >
-                <GlassCard className="holographic-card absolute inset-0 flex flex-col justify-center items-center p-8 overflow-hidden z-10 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-xl border-white/10 bg-black/40 text-center group-hover:border-[#00FFC6]/30">
-                  <div className="w-full h-full bg-[linear-gradient(180deg,transparent_0%,rgba(0,0,0,0.8)_100%)] absolute inset-0 z-[-1] opacity-60"></div>
-                  
-                  <div className="relative z-10 transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-6 flex flex-col items-center">
-                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-white/10 to-white/5 border border-white/10 flex items-center justify-center mb-4 transition-transform shadow-[0_0_15px_rgba(255,255,255,0.05)] text-xl font-bold bg-white/10 text-[#00FFC6] group-hover:scale-110">
-                      C
-                    </div>
-                    <h3 className="text-white/80 font-medium tracking-wide text-lg">{cert.title}</h3>
-                    <p className="text-[#00FFC6]/60 text-[10px] uppercase tracking-widest mt-2">{cert.date}</p>
+                <GlassCard className="absolute inset-0 z-10 overflow-hidden p-0 flex flex-col transition-all duration-500 bg-white/5">
+                  <div
+                    className="relative w-full aspect-video bg-contain bg-center bg-no-repeat bg-transparent shrink-0"
+                    style={{ backgroundImage: `url(${encodeURI(cert.image)})` }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+                  </div>
+
+                  <div className="px-6 py-5">
+                    <h3 className="text-lg text-white/90 font-medium tracking-wide">
+                      {cert.title}
+                    </h3>
+                    <p className="text-[#00FFC6]/70 text-xs tracking-widest uppercase mt-2">
+                      {cert.date}
+                    </p>
                   </div>
                 </GlassCard>
 
-                <div className="absolute inset-0 bg-black/70 backdrop-blur-md border border-white/20 text-center rounded-2xl p-8 flex flex-col justify-center items-center translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] z-20">
-                  <p className="text-sm text-white/90 font-medium leading-relaxed mb-6">{cert.previewText}</p>
-                  <a href={cert.link} className="flex border border-[#00FFC6] text-[#00FFC6] hover:bg-[#00FFC6] hover:text-black px-6 py-2.5 rounded-full transition-all group/btn text-xs font-bold tracking-[0.2em] uppercase items-center gap-2 shadow-xl">
-                    Verify
-                    <span className="group-hover/btn:translate-x-1 transition-transform">&rarr;</span>
+                <div className={`absolute inset-0 bg-black/65 backdrop-blur-xl border border-white/20 rounded-2xl p-8 flex flex-col justify-between transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] z-20 ${clickedCertId === cert.id ? 'translate-y-0 opacity-100 pointer-events-auto' : 'translate-y-full opacity-0 pointer-events-none'}`}>
+                  <div>
+                    <div className="w-full h-24 bg-white/5 rounded-lg border border-white/10 mb-4 flex items-center justify-center overflow-hidden">
+                      <span className="text-white/20 text-xs tracking-widest uppercase bg-transparent">Certification Preview</span>
+                    </div>
+                    <p className="text-sm text-white/70 font-light leading-relaxed">{cert.previewText}</p>
+                  </div>
+                  <a
+                    href={cert.link}
+                    {...getExternalLinkProps(cert.link)}
+                    onClick={(event) => event.stopPropagation()}
+                    className="flex items-center justify-between w-full mt-4 px-5 py-3 bg-white/10 hover:bg-[#00FFC6] hover:text-black group/btn border border-white/10 hover:border-transparent rounded-xl transition-all duration-300"
+                  >
+                    <span className="text-xs tracking-widest uppercase font-bold text-white group-hover/btn:text-black">Verify</span>
+                    <span className="text-white group-hover/btn:text-black group-hover/btn:translate-x-1 transition-transform">&rarr;</span>
                   </a>
                 </div>
               </motion.div>
@@ -812,7 +994,7 @@ export default function PortfolioContent() {
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="relative min-w-[85vw] sm:min-w-[45vw] lg:min-w-[30vw] xl:min-w-[25rem] h-[18rem] flex flex-col snap-center group overflow-hidden cursor-pointer"
+              className="relative min-w-[85vw] sm:min-w-[45vw] lg:min-w-[28vw] xl:min-w-[22.5rem] h-[22rem] flex flex-col snap-center group overflow-hidden cursor-pointer"
             >
               <GlassCard className="absolute inset-0 flex flex-col items-center justify-center p-8 transition-all duration-500 hover:bg-white/5 hover:border-[#00FFC6]/50 border-dashed border-2 border-white/20 bg-black/10">
                 <div className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-[#00FFC6] group-hover:border-[#00FFC6] group-hover:text-black transition-all duration-500">
@@ -859,23 +1041,42 @@ export default function PortfolioContent() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-10px" }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="relative min-w-[85vw] sm:min-w-[45vw] lg:min-w-[30vw] xl:min-w-[25rem] h-[18rem] flex flex-col snap-center group overflow-hidden"
+                className="relative min-w-[85vw] sm:min-w-[45vw] lg:min-w-[28vw] xl:min-w-[22.5rem] h-[22rem] flex flex-col snap-center group overflow-hidden cursor-pointer"
+                onClick={() => setClickedHighlightId((prev) => prev === hl.id ? null : hl.id)}
               >
-                <GlassCard className="holographic-card absolute inset-0 flex flex-col justify-center items-center p-8 overflow-hidden z-10 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-xl border-white/10 bg-black/40 text-center group-hover:border-[#00FFC6]/30">
-                  <div className="relative z-10 transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col items-center group-hover:-translate-y-6">
-                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[#00FFC6]/20 to-[#0A84FF]/20 border border-white/10 flex items-center justify-center mb-4 text-xl font-bold bg-white/10 text-[#00FFC6] group-hover:scale-110 transition-all">
-                      ★
-                    </div>
-                    <h3 className="text-white/80 font-medium tracking-wide text-lg">{hl.title}</h3>
-                    <p className="text-[#00FFC6]/60 text-[10px] uppercase tracking-widest mt-2">{hl.date}</p>
+                <GlassCard className="absolute inset-0 z-10 overflow-hidden p-0 flex flex-col transition-all duration-500 bg-white/5">
+                  <div
+                    className="relative w-full aspect-video bg-contain bg-center bg-no-repeat bg-transparent shrink-0"
+                    style={{ backgroundImage: `url(${encodeURI(hl.image)})` }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+                  </div>
+
+                  <div className="px-6 py-5">
+                    <h3 className="text-lg text-white/90 font-medium tracking-wide">
+                      {hl.title}
+                    </h3>
+                    <p className="text-[#00FFC6]/70 text-xs tracking-widest uppercase mt-2">
+                      {hl.date}
+                    </p>
                   </div>
                 </GlassCard>
 
-                <div className="absolute inset-0 bg-black/70 backdrop-blur-md border border-[#00FFC6]/30 text-center rounded-2xl p-8 flex flex-col justify-center items-center translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] z-20">
-                  <p className="text-sm text-white/90 font-medium leading-relaxed mb-6">{hl.previewText}</p>
-                  <a href={hl.link} className="flex border border-[#00FFC6] text-[#00FFC6] hover:bg-[#00FFC6] hover:text-black px-6 py-2.5 rounded-full transition-all group/btn text-xs font-bold tracking-[0.2em] uppercase items-center gap-2 shadow-xl">
-                    Review
-                    <span className="group-hover/btn:translate-x-1 transition-transform">&rarr;</span>
+                <div className={`absolute inset-0 bg-black/65 backdrop-blur-xl border border-white/20 rounded-2xl p-8 flex flex-col justify-between transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] z-20 ${clickedHighlightId === hl.id ? 'translate-y-0 opacity-100 pointer-events-auto' : 'translate-y-full opacity-0 pointer-events-none'}`}>
+                  <div>
+                    <div className="w-full h-24 bg-white/5 rounded-lg border border-white/10 mb-4 flex items-center justify-center overflow-hidden">
+                      <span className="text-white/20 text-xs tracking-widest uppercase bg-transparent">Highlight Preview</span>
+                    </div>
+                    <p className="text-sm text-white/70 font-light leading-relaxed">{hl.previewText}</p>
+                  </div>
+                  <a
+                    href={hl.link}
+                    {...getExternalLinkProps(hl.link)}
+                    onClick={(event) => event.stopPropagation()}
+                    className="flex items-center justify-between w-full mt-4 px-5 py-3 bg-white/10 hover:bg-[#00FFC6] hover:text-black group/btn border border-white/10 hover:border-transparent rounded-xl transition-all duration-300"
+                  >
+                    <span className="text-xs tracking-widest uppercase font-bold text-white group-hover/btn:text-black">Review</span>
+                    <span className="text-white group-hover/btn:text-black group-hover/btn:translate-x-1 transition-transform">&rarr;</span>
                   </a>
                 </div>
               </motion.div>
@@ -885,7 +1086,7 @@ export default function PortfolioContent() {
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="relative min-w-[85vw] sm:min-w-[45vw] lg:min-w-[30vw] xl:min-w-[25rem] h-[18rem] flex flex-col snap-center group overflow-hidden cursor-pointer"
+              className="relative min-w-[85vw] sm:min-w-[45vw] lg:min-w-[28vw] xl:min-w-[22.5rem] h-[22rem] flex flex-col snap-center group overflow-hidden cursor-pointer"
             >
               <GlassCard className="absolute inset-0 flex flex-col items-center justify-center p-8 transition-all duration-500 hover:bg-white/5 hover:border-[#00FFC6]/50 border-dashed border-2 border-white/20 bg-black/10">
                 <div className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-[#00FFC6] group-hover:border-[#00FFC6] group-hover:text-black transition-all duration-500">
